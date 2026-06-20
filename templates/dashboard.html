@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Blood Donation System</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-2xl font-bold mb-4">Welcome, {{ user.username }}!</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <p><span class="font-bold">Email:</span> {{ user.email }}</p>
+                        <p><span class="font-bold">Phone:</span> {{ user.phone_number }}</p>
+                        <p><span class="font-bold">Age:</span> {{ user.age }}</p>
+                        <p><span class="font-bold">Address:</span> {{ user.address }}</p>
+                        <p><span class="font-bold">Blood Type:</span> {{ user.blood_type }}</p>
+                        <p><span class="font-bold">Donor Status:</span> 
+                            {% if user.is_donor %}
+                                <span class="text-green-600">Active Donor</span>
+                            {% else %}
+                                <span class="text-gray-600">Not a Donor</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <a href="{{ url_for('profile') }}" 
+                           class="block bg-red-500 hover:bg-red-700 text-white text-center font-bold py-2 px-4 rounded">
+                            Edit Profile
+                        </a>
+                        <a href="{{ url_for('search') }}"
+                           class="block bg-blue-500 hover:bg-blue-700 text-white text-center font-bold py-2 px-4 rounded">
+                            Search Donors
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            {% if user.is_donor %}
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-xl font-bold mb-4">Blood Donation Requests</h3>
+                {% if user.requests_received %}
+                    <div class="space-y-4">
+                        {% for request in user.requests_received %}
+                            <div class="border rounded p-4">
+                                <p><span class="font-bold">From:</span> {{ request.requester.username }}</p>
+                                <p><span class="font-bold">Status:</span> {{ request.status }}</p>
+                                <p><span class="font-bold">Requested on:</span> {{ request.created_at.strftime('%Y-%m-%d') }}</p>
+                                {% if request.status == 'pending' %}
+                                    <div class="mt-2 space-x-2">
+                                        <form method="POST" action="{{ url_for('handle_request', request_id=request.id, action='accept') }}" class="inline">
+                                            <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold py-1 px-3 rounded">
+                                                Accept
+                                            </button>
+                                        </form>
+                                        <form method="POST" action="{{ url_for('handle_request', request_id=request.id, action='deny') }}" class="inline">
+                                            <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-3 rounded">
+                                                Deny
+                                            </button>
+                                        </form>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-gray-600">No pending donation requests.</p>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-bold mb-4">Your Blood Requests</h3>
+                {% if user.requests_sent %}
+                    <div class="space-y-4">
+                        {% for request in user.requests_sent %}
+                            <div class="border rounded p-4">
+                                <p><span class="font-bold">To:</span> {{ request.donor.username }}</p>
+                                <p><span class="font-bold">Status:</span> 
+                                    <span class="
+                                        {% if request.status == 'accepted' %}text-green-600
+                                        {% elif request.status == 'denied' %}text-red-600
+                                        {% else %}text-yellow-600{% endif %}
+                                    ">
+                                        {{ request.status }}
+                                    </span>
+                                </p>
+                                <p><span class="font-bold">Requested on:</span> {{ request.created_at.strftime('%Y-%m-%d') }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-gray-600">You haven't made any blood requests yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

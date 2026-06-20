@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Blood Donation System{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    {% if session.user_id %}
+    <nav class="bg-red-600 text-white shadow-lg">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <div class="text-xl font-bold">
+                    Blood Donation System
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="{{ url_for('home') }}" class="hover:text-red-200 transition">Home</a>
+                    <a href="{{ url_for('dashboard') }}" class="hover:text-red-200 transition">Dashboard</a>
+                    <a href="{{ url_for('search') }}" class="hover:text-red-200 transition">Search</a>
+                    <a href="{{ url_for('requests') }}" class="hover:text-red-200 transition">Requests</a>
+                    <a href="{{ url_for('help') }}" class="hover:text-red-200 transition">Help</a>
+                    <a href="{{ url_for('logout') }}" class="hover:text-red-200 transition">Logout</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-white hover:text-red-200">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-3 space-y-2">
+                <a href="{{ url_for('home') }}" class="block hover:text-red-200 transition">Home</a>
+                <a href="{{ url_for('dashboard') }}" class="block hover:text-red-200 transition">Dashboard</a>
+                <a href="{{ url_for('search') }}" class="block hover:text-red-200 transition">Search</a>
+                <a href="{{ url_for('requests') }}" class="block hover:text-red-200 transition">Requests</a>
+                <a href="{{ url_for('help') }}" class="block hover:text-red-200 transition">Help</a>
+                <a href="{{ url_for('logout') }}" class="block hover:text-red-200 transition">Logout</a>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="container mx-auto px-4 py-8">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+</body>
+</html>

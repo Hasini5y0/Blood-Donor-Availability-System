@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Registration - Blood Donation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="logo">🩸 Blood Donation</div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('help') }}">Help</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="form-container">
+            <h2>Become a Donor</h2>
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            <form method="POST">
+                <div class="form-group">
+                    <label for="phone_number">Phone Number:</label>
+                    <input type="tel" id="phone_number" name="phone_number" value="{{ user.phone_number }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" name="age" min="18" max="65" value="{{ user.age }}" required>
+                </div>
+                <div class="form-group">
+                    <label for="blood_type">Blood Type:</label>
+                    <select id="blood_type" name="blood_type" required>
+                        <option value="A+" {% if user.blood_type == 'A+' %}selected{% endif %}>A+</option>
+                        <option value="A-" {% if user.blood_type == 'A-' %}selected{% endif %}>A-</option>
+                        <option value="B+" {% if user.blood_type == 'B+' %}selected{% endif %}>B+</option>
+                        <option value="B-" {% if user.blood_type == 'B-' %}selected{% endif %}>B-</option>
+                        <option value="AB+" {% if user.blood_type == 'AB+' %}selected{% endif %}>AB+</option>
+                        <option value="AB-" {% if user.blood_type == 'AB-' %}selected{% endif %}>AB-</option>
+                        <option value="O+" {% if user.blood_type == 'O+' %}selected{% endif %}>O+</option>
+                        <option value="O-" {% if user.blood_type == 'O-' %}selected{% endif %}>O-</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="last_donation">Last Donation Date:</label>
+                    <input type="date" id="last_donation" name="last_donation" value="{{ user.last_donation.strftime('%Y-%m-%d') if user.last_donation else '' }}">
+                </div>
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="health_declaration" name="health_declaration" required>
+                    <label for="health_declaration">I declare that I am in good health and eligible to donate blood</label>
+                </div>
+                <button type="submit" class="btn primary">Register as Donor</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

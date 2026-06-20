@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block title %}Home - Blood Donation System{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-red-600 mb-4">Welcome to Blood Donation System</h1>
+        <p class="text-xl text-gray-600">Connecting blood donors with those in need</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-12">
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-2xl font-bold text-red-600 mb-4">For Donors</h2>
+            <p class="text-gray-600 mb-4">Make a difference in someone's life by becoming a blood donor. Your contribution can save lives.</p>
+            {% if not session.user_id %}
+            <a href="{{ url_for('register') }}" class="inline-block bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition">Register as Donor</a>
+            {% endif %}
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-8">
+            <h2 class="text-2xl font-bold text-red-600 mb-4">Need Blood?</h2>
+            <p class="text-gray-600 mb-4">Find blood donors quickly and easily. Our platform connects you with willing donors in your area.</p>
+            {% if not session.user_id %}
+            <a href="{{ url_for('register') }}" class="inline-block bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition">Register to Search</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md p-8 mb-12">
+        <h2 class="text-2xl font-bold text-red-600 mb-4">How It Works</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="text-center">
+                <div class="text-4xl font-bold text-red-600 mb-2">1</div>
+                <h3 class="text-xl font-semibold mb-2">Register</h3>
+                <p class="text-gray-600">Create an account as a donor or recipient</p>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-bold text-red-600 mb-2">2</div>
+                <h3 class="text-xl font-semibold mb-2">Connect</h3>
+                <p class="text-gray-600">Search for donors or receive blood requests</p>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-bold text-red-600 mb-2">3</div>
+                <h3 class="text-xl font-semibold mb-2">Save Lives</h3>
+                <p class="text-gray-600">Coordinate donations and help save lives</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

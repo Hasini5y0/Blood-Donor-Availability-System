@@ -1,0 +1,97 @@
+{% extends "layout.html" %}
+
+{% block title %}Requests - Blood Donation System{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold text-red-600 mb-8">Blood Donation Requests</h1>
+
+    {% if user.is_donor %}
+    <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+        <h2 class="text-2xl font-bold mb-6">Requests Received</h2>
+        {% if user.requests_received %}
+            <div class="space-y-4">
+                {% for request in user.requests_received %}
+                    <div class="border rounded-lg p-4 {% if request.status == 'pending' %}bg-yellow-50{% elif request.status == 'accepted' %}bg-green-50{% else %}bg-red-50{% endif %}">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="font-semibold">From: {{ request.requester.username }}</p>
+                                <p class="text-sm text-gray-600">Requested on: {{ request.created_at.strftime('%Y-%m-%d') }}</p>
+                                <p class="text-sm text-gray-600">Blood Type Needed: {{ request.requester.blood_type }}</p>
+                                <p class="mt-2">
+                                    Status: 
+                                    <span class="
+                                        {% if request.status == 'pending' %}text-yellow-600
+                                        {% elif request.status == 'accepted' %}text-green-600
+                                        {% else %}text-red-600{% endif %}
+                                        font-semibold
+                                    ">
+                                        {{ request.status.title() }}
+                                    </span>
+                                </p>
+                            </div>
+                            {% if request.status == 'pending' %}
+                                <div class="space-x-2">
+                                    <form method="POST" action="{{ url_for('handle_request', request_id=request.id, action='accept') }}" class="inline">
+                                        <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+                                            Accept
+                                        </button>
+                                    </form>
+                                    <form method="POST" action="{{ url_for('handle_request', request_id=request.id, action='deny') }}" class="inline">
+                                        <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
+                                            Deny
+                                        </button>
+                                    </form>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-gray-600">No donation requests received.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="bg-white rounded-lg shadow-md p-6">
+        <h2 class="text-2xl font-bold mb-6">Requests Sent</h2>
+        {% if user.requests_sent %}
+            <div class="space-y-4">
+                {% for request in user.requests_sent %}
+                    <div class="border rounded-lg p-4 {% if request.status == 'pending' %}bg-yellow-50{% elif request.status == 'accepted' %}bg-green-50{% else %}bg-red-50{% endif %}">
+                        <p class="font-semibold">To: {{ request.donor.username }}</p>
+                        <p class="text-sm text-gray-600">Requested on: {{ request.created_at.strftime('%Y-%m-%d') }}</p>
+                        <p class="text-sm text-gray-600">Donor Blood Type: {{ request.donor.blood_type }}</p>
+                        <p class="text-sm text-gray-600">Donor Phone: {{ request.donor.phone_number }}</p>
+                        <p class="mt-2">
+                            Status: 
+                            <span class="
+                                {% if request.status == 'pending' %}text-yellow-600
+                                {% elif request.status == 'accepted' %}text-green-600
+                                {% else %}text-red-600{% endif %}
+                                font-semibold
+                            ">
+                                {{ request.status.title() }}
+                            </span>
+                        </p>
+                        {% if request.status == 'accepted' %}
+                            <div class="mt-4 p-4 bg-green-100 rounded-lg">
+                                <p class="font-semibold">Contact Information:</p>
+                                <p>Phone: {{ request.donor.phone_number }}</p>
+                                <p>Email: {{ request.donor.email }}</p>
+                                <p>Address: {{ request.donor.address }}</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-gray-600">You haven't sent any blood requests yet.</p>
+            <a href="{{ url_for('search') }}" class="inline-block mt-4 bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 transition">
+                Search for Donors
+            </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

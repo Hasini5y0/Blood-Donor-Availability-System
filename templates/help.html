@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+
+{% block title %}Help - Blood Donation System{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold text-red-600 mb-8">Help Center</h1>
+
+    <div class="space-y-8">
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-bold text-red-600 mb-4">Frequently Asked Questions</h2>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="font-semibold mb-2">How do I register as a donor?</h3>
+                    <p class="text-gray-600">Click on the Register link, fill out your information, and check the "Register as donor" checkbox during registration.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-2">How can I find blood donors?</h3>
+                    <p class="text-gray-600">Use the Search feature to find donors by blood type and location. You can then send requests to potential donors.</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-2">How do I update my profile?</h3>
+                    <p class="text-gray-600">Go to your Dashboard and click on "Edit Profile" to update your information.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-bold text-red-600 mb-4">Blood Donation Guidelines</h2>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="font-semibold mb-2">Eligibility Requirements</h3>
+                    <ul class="list-disc list-inside text-gray-600">
+                        <li>Must be at least 18 years old</li>
+                        <li>Weight at least 110 lbs</li>
+                        <li>Be in good health condition</li>
+                        <li>Have not donated blood in the last 56 days</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-2">Before Donation</h3>
+                    <ul class="list-disc list-inside text-gray-600">
+                        <li>Get enough sleep</li>
+                        <li>Eat a healthy meal</li>
+                        <li>Drink plenty of fluids</li>
+                        <li>Bring valid ID</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-bold text-red-600 mb-4">Contact Support</h2>
+            <p class="text-gray-600 mb-4">Need additional help? Contact our support team:</p>
+            <div class="space-y-2">
+                <p class="text-gray-600"><span class="font-semibold">Email:</span> support@blooddonation.com</p>
+                <p class="text-gray-600"><span class="font-semibold">Phone:</span> 1-800-DONATE</p>
+                <p class="text-gray-600"><span class="font-semibold">Hours:</span> Monday - Friday, 9AM - 5PM</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

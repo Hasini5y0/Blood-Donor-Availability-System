@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Donors - Blood Donation System</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto px-4 py-8">
+        <h2 class="text-2xl font-bold mb-6 text-center text-red-600">Search Blood Donors</h2>
+        
+        <div class="mb-8">
+            <form method="GET" class="flex justify-center space-x-4">
+                <select name="blood_type" class="shadow appearance-none border rounded py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    <option value="">All Blood Types</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+                <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                    Search
+                </button>
+            </form>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for donor in donors %}
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-xl font-semibold mb-2">{{ donor.username }}</h3>
+                <div class="space-y-2">
+                    <p><span class="font-bold">Blood Type:</span> {{ donor.blood_type }}</p>
+                    <p><span class="font-bold">Age:</span> {{ donor.age }}</p>
+                    <p><span class="font-bold">Phone:</span> {{ donor.phone_number }}</p>
+                    <p><span class="font-bold">Address:</span> {{ donor.address }}</p>
+                    <p><span class="font-bold">Last Donation:</span> 
+                        {% if donor.last_donation %}
+                            {{ donor.last_donation.strftime('%Y-%m-%d') }}
+                        {% else %}
+                            Never donated
+                        {% endif %}
+                    </p>
+                </div>
+                <div class="mt-4">
+                    <form method="POST" action="{{ url_for('request_blood', donor_id=donor.id) }}">
+                        <button type="submit" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full">
+                            Request Blood
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% if not donors %}
+        <div class="text-center text-gray-600 mt-8">
+            No donors found matching your criteria.
+        </div>
+        {% endif %}
+        
+        <div class="text-center mt-8">
+            <a class="text-red-500 hover:text-red-800" href="{{ url_for('dashboard') }}">
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+</body>
+</html>
